@@ -1,0 +1,38 @@
+name: Release
+
+# Publishes to both the VS Code Marketplace and Open VSX when you push a version
+# tag like v1.0.0. Set two repository secrets first (Settings → Secrets → Actions):
+#   VSCE_PAT   — Azure DevOps Personal Access Token (Marketplace: Manage scope)
+#   OVSX_TOKEN — Open VSX access token from https://open-vsx.org
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install tooling
+        run: npm install -g @vscode/vsce ovsx
+
+      - name: Package
+        run: vsce package -o lumina.vsix
+
+      - name: Publish to VS Code Marketplace
+        run: vsce publish --packagePath lumina.vsix -p ${{ secrets.VSCE_PAT }}
+
+      - name: Publish to Open VSX
+        run: ovsx publish lumina.vsix -p ${{ secrets.OVSX_TOKEN }}
+
+      - name: Attach .vsix to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: lumina.vsix

@@ -1,0 +1,64 @@
+{
+  "name": "lumina",
+  "displayName": "Lumina",
+  "description": "A modern midnight-blue theme with a cyan accent — dark & light, semantic highlighting, and fully themed workbench, terminal, and git decorations.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-id",
+  "author": {
+    "name": "MD. Zonaet Hossain Munna"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "color-theme",
+    "dark",
+    "light",
+    "midnight",
+    "blue",
+    "cyan",
+    "modern",
+    "semantic"
+  ],
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0e1420",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zonaetmunna/lumina-vscode-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zonaetmunna/lumina-vscode-extension/issues"
+  },
+  "homepage": "https://github.com/zonaetmunna/lumina-vscode-extension#readme",
+  "contributes": {
+    "themes": [
+      {
+        "label": "Lumina Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./themes/lumina-midnight-color-theme.json"
+      },
+      {
+        "label": "Lumina Daylight",
+        "uiTheme": "vs",
+        "path": "./themes/lumina-daylight-color-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package",
+    "publish:vsce": "vsce publish",
+    "publish:ovsx": "ovsx publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.0",
+    "ovsx": "^0.10.0"
+  }
+}

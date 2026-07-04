@@ -1,0 +1,8 @@
+# Files excluded from the packaged .vsix (keeps it tiny)
+.github/**
+.gitignore
+.vscode/**
+QUICKSTART.md
+scripts/**
+**/*.map
+**/.DS_Store
